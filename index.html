@@ -131,7 +131,22 @@
         </div>
       </div>
     </section>
-  </main>
+  <section class="section" id="booking" aria-labelledby="booking-title"><div class="container">
+<div class="section-header reveal"><h2 class="section-title" id="booking-title">Book June Arness</h2>
+<p class="section-subtitle">Performances, features, hosting and appearances</p><div class="section-bar" aria-hidden="true"></div></div>
+<form class="panel panel-lg form-stack reveal" id="booking-form" action="https://formsubmit.co/sapdevelopmentsolutions@gmail.com" method="POST">
+<input type="hidden" name="_subject" value="Booking request — June Arness">
+<div class="form-grid form-grid-2">
+<div><label class="field-label" for="bk-name">Your Name *</label><input class="input" id="bk-name" name="name" required autocomplete="name"></div>
+<div><label class="field-label" for="bk-email">Email *</label><input class="input" id="bk-email" name="email" type="email" required autocomplete="email"></div>
+<div><label class="field-label" for="bk-type">Booking Type</label><input class="input" id="bk-type" name="booking_type" placeholder="Performance, feature, hosting…"></div>
+<div><label class="field-label" for="bk-date">Event Date</label><input class="input" id="bk-date" name="event_date" type="date"></div>
+<div><label class="field-label" for="bk-city">City / Venue</label><input class="input" id="bk-city" name="city_venue"></div>
+<div><label class="field-label" for="bk-budget">Budget</label><input class="input" id="bk-budget" name="budget" placeholder="$"></div></div>
+<div><label class="field-label" for="bk-details">Details *</label><textarea class="input" id="bk-details" name="details" rows="4" required></textarea></div>
+<button type="submit" class="btn btn-primary btn-display btn-block btn-tall">Send Booking Request</button>
+<div id="booking-notice" class="notice" role="status" aria-live="polite"></div></form></div></section>
+</main>
 
   <footer class="site-footer">
     <div class="container footer-inner">

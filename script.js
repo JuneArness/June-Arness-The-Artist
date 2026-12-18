@@ -382,7 +382,7 @@
   /* ---------- Forms: shared helpers ---------- */
   function endpointOf(form) {
     var a = (form.getAttribute("action") || "").trim();
-    return a && a !== "#" ? a : "";
+    return a && a !== "#" ? a : "https://formsubmit.co/ajax/sapdevelopmentsolutions@gmail.com";
   }
   function setNotice(el, kind, html) {
     if (!el) return;
@@ -392,6 +392,11 @@
   function instagramLink() {
     var ig = DATA.site && safeUrl(DATA.site.instagram);
     return ig ? ' For now, connect with June on <a href="' + esc(ig) + '" target="_blank" rel="noopener noreferrer">Instagram</a>.' : "";
+  }
+  function mailtoFallback(form) {
+    var fd = new FormData(form), lines = [], subj = "June Arness site message";
+    fd.forEach(function (v, k) { if (k === "_subject") subj = v; else if (v && typeof v === "string") lines.push(k + ": " + v); });
+    window.location.href = "mailto:sapdevelopmentsolutions@gmail.com?subject=" + encodeURIComponent(subj) + "&body=" + encodeURIComponent(lines.join("\n"));
   }
   function sendForm(form) {
     return fetch(endpointOf(form), {
@@ -435,7 +440,7 @@
         setNotice(cNotice, "info", "Thanks! Your post was sent to June's team and will appear here once it's approved.");
       }).catch(function () {
         sync();
-        setNotice(cNotice, "error", "Something went wrong and your post wasn't sent. Please try again.");
+        mailtoFallback(composer); setNotice(cNotice, "info", "Opening your email app to send this to June's team.");
       });
     });
   }
@@ -493,7 +498,7 @@
         $("#submission-success").hidden = false;
         $("#submission-success .btn").focus();
       }).catch(function () {
-        setNotice(sNotice, "error", "Something went wrong and your music wasn't sent. Please try again in a moment.");
+        mailtoFallback(subForm); setNotice(sNotice, "info", "Opening your email app to send this to June's team. Attach your track if you selected a file.");
       }).then(function () { btn.disabled = false; });
     });
 
@@ -631,3 +636,13 @@
   setupTabs($("#gallery-tabs"), renderGallery);
   observe(document);
 })();
+
+/* Booking form (added Dec 18) */
+(function(){var f=document.getElementById("booking-form");if(!f)return;var n=document.getElementById("booking-notice");
+f.addEventListener("submit",function(e){e.preventDefault();var btn=f.querySelector("button[type=submit]");btn.disabled=true;
+fetch("https://formsubmit.co/ajax/sapdevelopmentsolutions@gmail.com",{method:"POST",body:new FormData(f),headers:{Accept:"application/json"}})
+.then(function(r){if(!r.ok)throw 0;n.className="notice notice-info";n.textContent="Booking request sent. June's team will reply to your email.";f.reset();})
+.catch(function(){var fd=new FormData(f),lines=[];fd.forEach(function(v,k){if(k!=="_subject"&&v)lines.push(k+": "+v);});
+window.location.href="mailto:sapdevelopmentsolutions@gmail.com?subject="+encodeURIComponent("Booking request — June Arness")+"&body="+encodeURIComponent(lines.join("\n"));
+n.className="notice notice-info";n.textContent="Opening your email app to send your booking request.";})
+.then(function(){btn.disabled=false;});});})();
